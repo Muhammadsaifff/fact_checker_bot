@@ -24,11 +24,10 @@
 - 💾 **Search caching** – Reduces duplicate searches (1-hour TTL)
 
 ## 🏗️ Architecture
+```text
 User Input → Query Generation → Web Search → Evidence Extraction
 → LLM Analysis → Verdict + Confidence → Display Response
-
-text
-
+```
 ## 📋 Prerequisites
 
 - Python 3.9 or higher
@@ -43,16 +42,16 @@ text
 mkdir factgpt
 cd factgpt
 ```
-2. Create virtual environment
+### 2. Create virtual environment
 ```bash
 python -m venv venv
 source venv/bin/activate  # On Windows: venv\Scripts\activate
 ```
-3. Install dependencies
+### 3. Install dependencies
 ```bash
 pip install -r requirements.txt
 ```
-4. Install Ollama
+### 4. Install Ollama
 Linux/macOS:
 
 ```bash
@@ -60,21 +59,21 @@ curl -fsSL https://ollama.com/install.sh | sh
 ```
 Windows: Download from ollama.com
 
-5. Pull Llama 3 model
+### 5. Pull Llama 3 model
 ```bash
 ollama pull llama3:8b
 ```
-6. Start Ollama server
+### 6. Start Ollama server
 ```bash
 ollama serve
 ```
 
-7. Run FactGPT
+### 7. Run FactGPT
 ```bash
 streamlit run app_streamlit.py
 ```
 
-📁 Project Structure
+## 📁 Project Structure
 ```text
 factgpt/
 │
@@ -89,7 +88,7 @@ factgpt/
 └── search_cache.json         # Auto-generated cache file
 ```
 
-🔧 Configuration
+## 🔧 Configuration
 Environment variables (optional):
 
 Variable	Default	Description
@@ -104,7 +103,8 @@ Example:
 export OLLAMA_MODEL="llama3:8b"
 export SEARCH_RESULTS_PER_QUERY="3"
 ```
-💡 Usage Guide
+## 💡 Usage Guide
+
 Launch the app – streamlit run app_streamlit.py
 
 Enter a claim – Type any statement in the chat input
@@ -115,21 +115,31 @@ View results – Colored verdict badge + confidence + sources
 
 New verification – Click "New Verification" in sidebar
 
-Example Queries
+### Example Queries
 Claim	Expected Verdict
+
 "Earth revolves around the Sun"	✅ Supported
+
 "Humans only use 10% of their brain"	❌ Contradicted
+
 "Unicorns exist in Scotland"	⚠️ Insufficient Evidence
-⚡ Performance Optimizations
+
+##⚡ Performance Optimizations
+
 Optimization	Impact
+
 Max 2 search queries	40% faster searches
+
 Snippets truncated to 180 chars	Faster LLM processing
+
 num_predict=150	Limits response length
+
 Search result caching	Avoids repeated searches
-🧪 Testing
+
+### 🧪 Testing
 Run manual tests with known claims:
 
-python
+``` python
 # Example test in Python console
 from fact_checker import FactChecker
 from web_searcher import search_claim
@@ -139,7 +149,9 @@ claim = "Water boils at 100 degrees Celsius at sea level"
 results = search_claim(claim)
 report = checker.analyze_claim(claim, results)
 print(report["verdict"], report["confidence"])
-📊 Sample Output
+```
+
+### 📊 Sample Output
 ```text
 ✅ VERDICT: Supported
 
@@ -152,7 +164,7 @@ Source: https://britannica.com/science/boiling-point
 SUPPORTS: At sea level, pure water boils at 100°C.
 Source: https://nist.gov/water-properties
 ```
-⚠️ Limitations
+## ⚠️ Limitations
 LLM latency: 3-8 seconds per query
 
 Only 2 web snippets analyzed per claim
@@ -161,7 +173,8 @@ No conversation memory across claims
 
 Source authority not weighted
 
-🔮 Future Enhancements
+##🔮 Future Enhancements
+
 Multi-turn conversation memory
 
 Source authority scoring (.gov, .edu priority)
@@ -174,7 +187,7 @@ PDF export of fact-check reports
 
 GPU acceleration for Ollama
 
-🤝 Contributing
+## 🤝 Contributing
 Contributions are welcome! Please:
 
 Fork the repository
@@ -187,10 +200,10 @@ Push to the branch
 
 Open a Pull Request
 
-📄 License
+## 📄 License
 This project is for educational purposes.
 
-🙏 Acknowledgments
+## 🙏 Acknowledgments
 Ollama – Local LLM deployment
 
 DuckDuckGo – Search API
@@ -199,7 +212,7 @@ LangChain – Prompt templating
 
 Streamlit – UI framework
 
-📧 Contact
+## 📧 Contact
 For questions or feedback, please open an issue on GitHub.
 
 Made with ❤️ for NLP Fact-Checking"# fact_checker_bot" 

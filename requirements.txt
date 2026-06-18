@@ -1,0 +1,18 @@
+# Core dependencies for FactGPT
+
+# UI Framework
+streamlit>=1.28.0
+
+# LLM & Prompt Engineering
+langchain>=0.1.0
+requests>=2.31.0
+
+# Web Search
+ddgs>=0.5.0
+
+# Optional but recommended
+# If you encounter SSL issues, uncomment below:
+# certifi>=2023.0.0
+
+# For better JSON handling
+# simplejson>=3.19.0

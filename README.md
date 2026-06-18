@@ -124,7 +124,7 @@ Claim	Expected Verdict
 
 "Unicorns exist in Scotland"	⚠️ Insufficient Evidence
 
-##⚡ Performance Optimizations
+## ⚡ Performance Optimizations
 
 Optimization	Impact
 
@@ -173,7 +173,7 @@ No conversation memory across claims
 
 Source authority not weighted
 
-##🔮 Future Enhancements
+## 🔮 Future Enhancements
 
 Multi-turn conversation memory
 

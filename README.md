@@ -42,31 +42,40 @@ text
 ```bash
 mkdir factgpt
 cd factgpt
+```
 2. Create virtual environment
-bash
+```bash
 python -m venv venv
 source venv/bin/activate  # On Windows: venv\Scripts\activate
+```
 3. Install dependencies
-bash
+```bash
 pip install -r requirements.txt
+```
 4. Install Ollama
 Linux/macOS:
 
-bash
+```bash
 curl -fsSL https://ollama.com/install.sh | sh
+```
 Windows: Download from ollama.com
 
 5. Pull Llama 3 model
-bash
+```bash
 ollama pull llama3:8b
+```
 6. Start Ollama server
-bash
+```bash
 ollama serve
+```
+
 7. Run FactGPT
-bash
+```bash
 streamlit run app_streamlit.py
+```
+
 📁 Project Structure
-text
+```text
 factgpt/
 │
 ├── app_streamlit.py          # Main UI (Streamlit)
@@ -78,6 +87,8 @@ factgpt/
 ├── README.md                 # Project documentation
 │
 └── search_cache.json         # Auto-generated cache file
+```
+
 🔧 Configuration
 Environment variables (optional):
 
@@ -89,9 +100,10 @@ SEARCH_RESULTS_PER_QUERY	5	Results per search
 SEARCH_CACHE_TTL	3600	Cache duration (seconds)
 Example:
 
-bash
+```bash
 export OLLAMA_MODEL="llama3:8b"
 export SEARCH_RESULTS_PER_QUERY="3"
+```
 💡 Usage Guide
 Launch the app – streamlit run app_streamlit.py
 
@@ -128,7 +140,7 @@ results = search_claim(claim)
 report = checker.analyze_claim(claim, results)
 print(report["verdict"], report["confidence"])
 📊 Sample Output
-text
+```text
 ✅ VERDICT: Supported
 
 📊 CONFIDENCE SCORE: 92%
@@ -139,6 +151,7 @@ Source: https://britannica.com/science/boiling-point
 
 SUPPORTS: At sea level, pure water boils at 100°C.
 Source: https://nist.gov/water-properties
+```
 ⚠️ Limitations
 LLM latency: 3-8 seconds per query
 
